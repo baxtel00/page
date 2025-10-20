@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Panel Admin{% endblock %}
+{% block content %}
+<h2>Agregar Recuerdo</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="tipo" value="recuerdo">
+  <label>Título: <input name="titulo" required></label><br>
+  <label>Fecha: <input name="fecha" type="date" required></label><br>
+  <label>Nota: <textarea name="nota"></textarea></label><br>
+  <label>Imagen: <input type="file" name="imagen" accept="image/*"></label><br>
+  <button type="submit">Agregar recuerdo</button>
+</form>
+
+<hr>
+
+<h2>Agregar Cuento</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="tipo" value="cuento">
+  <label>Título: <input name="titulo" required></label><br>
+  <label>Texto: <textarea name="texto"></textarea></label><br>
+  <label>Audio: <input type="file" name="audio" accept="audio/*"></label><br>
+  <button type="submit">Agregar cuento</button>
+</form>
+{% endblock %}

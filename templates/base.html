@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Recuerdos{% endblock %}</title>
+  <link rel="stylesheet" href="/static/estilos/estilo.css">
+</head>
+<body>
+  <header class="header">
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/recuerdos">Recuerdos</a>
+      <a href="/cuentos">Cuentos</a>
+      <a href="/admin">Panel</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat, msg in messages %}
+            <div class="flash {{cat}}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/js/app.js"></script>\n  <script src="/static/js/hearts.js"></script>
+</body>
+</html>

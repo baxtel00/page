@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Cuentos{% endblock %}
+{% block content %}
+<section class="cuentos-list">
+  {% for c in cuentos %}
+  <article class="cuento-item">
+    <h3>{{ c.titulo }}</h3>
+    <p>{{ c.texto }}</p>
+    {% if c.audio %}
+      <audio controls>
+        <source src="/uploads/{{ c.audio }}" type="audio/mpeg">
+        Tu navegador no soporta audio.
+      </audio>
+    {% endif %}
+  </article>
+  {% else %}
+  <p>No hay cuentos aún. Agrégalos desde el panel.</p>
+  {% endfor %}
+</section>
+{% endblock %}

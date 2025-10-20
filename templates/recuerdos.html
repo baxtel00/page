@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Recuerdos{% endblock %}
+{% block content %}
+<section class="galeria">
+  {% for r in recuerdos %}
+  <article class="recuerdo">
+    {% if r.imagen %}
+      <img src="/uploads/{{ r.imagen }}" alt="{{ r.titulo }}">
+    {% endif %}
+    <h3>{{ r.titulo }}</h3>
+    <small>{{ r.fecha.strftime('%d %b %Y') }}</small>
+    <p>{{ r.nota }}</p>
+  </article>
+  {% else %}
+  <p>No hay recuerdos aún. Agrégalos desde el panel.</p>
+  {% endfor %}
+</section>
+{% endblock %}

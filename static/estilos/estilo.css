@@ -1,0 +1,50 @@
+:root{
+  --bg1: #05060a; /* deep night */
+  --bg2: #0b1020; /* bluish night */
+  --card: rgba(255,255,255,0.03);
+  --accent: #d4af37; /* gold */
+  --pink: #f2a6c1;
+  --text: #f5e9e6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: radial-gradient(circle at 10% 10%, rgba(212,175,55,0.05), transparent 20%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  color:var(--text);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:60px;
+}
+.header{padding:18px 24px; position:sticky; top:0; backdrop-filter: blur(4px);}
+.header nav a{margin-right:16px; text-decoration:none; color:var(--text); font-weight:600}
+.hero{display:flex; align-items:center; justify-content:center; padding:64px 20px}
+.hero-card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:16px; padding:28px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); max-width:720px; text-align:center; border:1px solid rgba(212,175,55,0.12)}
+.hero-card h1{font-size:40px; margin:0 0 8px; letter-spacing:1px}
+.dedicatoria{font-style:italic; color:var(--pink); margin:6px 0 12px}
+.fecha-especial{color:rgba(245,233,230,0.7); font-size:14px}
+
+/* Gallery */
+.galeria{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px; padding:20px 24px}
+.recuerdo{background:var(--card); border-radius:14px; padding:12px; box-shadow: 0 6px 24px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03)}
+.recuerdo img{width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px}
+.recuerdo h3{margin:6px 0 4px; color:var(--accent)}
+.recuerdo small{color:rgba(245,233,230,0.6)}
+
+/* Cuentos */
+.cuentos-list{padding:20px 24px}
+.cuento-item{background: linear-gradient(180deg, rgba(212,175,55,0.03), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; margin-bottom:12px; border:1px solid rgba(212,175,55,0.06)}
+.cuento-item h3{color:var(--accent); margin:0 0 6px}
+
+/* admin simple */
+form{background:transparent; padding:12px; margin-bottom:12px}
+label{display:block; margin:8px 0}
+input, textarea{width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); background:rgba(0,0,0,0.25); color:var(--text)}
+
+/* hearts animation */
+.heart{position:fixed; pointer-events:none; opacity:0.7; transform:translateY(0);}
+@keyframes floaty {0%{transform:translateY(0) scale(0.9)}50%{transform:translateY(-20px) scale(1)}100%{transform:translateY(0) scale(0.9)}}
+.heart.slow{animation: floaty 6s ease-in-out infinite}
+.heart.fast{animation: floaty 4s ease-in-out infinite}
